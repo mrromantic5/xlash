@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>XLASH</title>
+<style>html,body{margin:0;height:100%;background:#06070A;color:#E8EDF5;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body{display:flex;align-items:center;justify-content:center}p{color:#9AA6B8}</style>
+</head>
+<body>
+<p>Signing you in…</p>
+<script>
+// Google returns here with #id_token=…&state=… (or #error=…). Save it for
+// XLASH, clear it from the address bar and history, and go back to the app.
+(function () {
+  var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var r = { id_token: h.get('id_token') || '', state: h.get('state') || '', error: h.get('error') || '' };
+  try { localStorage.setItem('xlash.google.result', JSON.stringify(r)); } catch (e) {}
+  location.replace(location.pathname.replace(/google_callback\.html$/, ''));
+})();
+</script>
+</body>
+</html>
